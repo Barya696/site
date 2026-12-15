@@ -81,3 +81,18 @@ var done=0;function go(){if(done)return;done=1;bleed();document.documentElement.
 bleed();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,900)}else go();
 })();
+
+/* "Voir plus" galleries: unfold the hidden models; while searching, every match shows */
+(function(){
+document.querySelectorAll('.gal .morebtn').forEach(function(btn){
+  var gal=btn.closest('.gal'),label=btn.querySelector('.mt');
+  btn.addEventListener('click',function(){
+    var open=gal.classList.toggle('collapsed')===false;
+    btn.setAttribute('aria-expanded',open);
+    label.textContent=open?btn.dataset.less:btn.dataset.more;
+    if(!open)btn.scrollIntoView({block:'nearest'});
+  });
+});
+var q=document.getElementById('q');
+if(q)q.addEventListener('input',function(){var on=!!q.value.trim();document.querySelectorAll('.gal').forEach(function(g){g.classList.toggle('searching',on)})});
+})();

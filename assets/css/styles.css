@@ -287,3 +287,15 @@ html,body{margin:0;overflow-x:clip}
 @media(max-width:720px){#cosmetique.im-cos{aspect-ratio:auto;min-height:360px;background-image:linear-gradient(rgba(35,35,35,.82),rgba(35,35,35,.55) 45%,rgba(35,35,35,0) 70%),var(--i-cos);background-position:30% 40%}}
 /* 11. COSMETIQUE PRODUCTS: 3 per row on desktop, 2 on tablets, 1 on phones; an incomplete last row is centred */
 @media(min-width:721px) and (max-width:1023px){.grid5>.lb-card{flex-basis:calc((100% - 14px)/2)}}
+/* 12. CHEMISES: full Lara Bio Élégance collection, first 8 shown, "Voir plus" unfolds the rest (search shows every match) */
+.gal .gsub{margin:-4px 0 14px;font-size:.9rem;color:var(--muted)}
+.gal.collapsed:not(.searching) .pcard.more{display:none}
+.gal.searching .morebtn{display:none}
+.morebtn{display:flex;align-items:center;gap:10px;margin:18px auto 0;padding:11px 22px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:2px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.morebtn:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.morebtn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.morebtn .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.morebtn[aria-expanded="true"] .chev{transform:translateY(2px) rotate(-135deg)}
+.gal:not(.collapsed) .pcard.more{animation:lbIn .35s ease both}
+@keyframes lbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gal .pcard.more{animation:none}.morebtn .chev{transition:none}}
