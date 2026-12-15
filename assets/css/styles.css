@@ -122,9 +122,10 @@ box-shadow:inset 0 -1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.45)}
 /* Only the Larabio band is full width; nav and content stay in the centered column */
 .shell{max-width:none;margin:0;box-shadow:none}
 .shell{background:var(--page)}
-.shell>*:not(.band){max-width:1000px;margin-left:auto;margin-right:auto;box-sizing:border-box;width:100%}
-/* Groove lines span the full window width while nav content stays in the column */
-.lb-nav:before,.lb-nav:after{left:50%;right:auto;width:100vw;transform:translateX(-50%)}
+.shell{--col:1000px;--gut:clamp(14px,4vw,22px)}
+.shell>*:not(.band):not(.lb-nav){max-width:var(--col);margin-left:auto;margin-right:auto;box-sizing:border-box;width:100%}
+/* The navbar spans the full width (its background and groove lines reach the edges) and pads its items into the column */
+.shell>.lb-nav{max-width:none;width:100%;padding-left:max(var(--gut),calc((100% - var(--col))/2 + var(--gut)));padding-right:max(var(--gut),calc((100% - var(--col))/2 + var(--gut)))}
 /* Promotional tags: in the side areas on wide screens, a strip under the navbar otherwise */
 .promos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 22px 0}
 .promo{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;box-sizing:border-box;border-radius:2px;background:var(--link);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.2);transition:transform .2s}
@@ -139,7 +140,7 @@ box-shadow:inset 0 -1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.45)}
 .promo .go{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.45);padding-top:8px}
 @media(min-width:1100px){
 /* column narrows on mid-size screens so the side tags always fit */
-.shell>*:not(.band){max-width:min(1000px,calc(100% - 280px))}
+.shell{--col:min(1000px,calc(100% - 280px))}
 .shell{position:relative}
 /* side tags: start under the navbar, then stay pinned just below it while scrolling */
 .shell>.promos{position:absolute;top:0;bottom:0;left:0;right:0;width:auto;max-width:none;margin:0;padding:210px 0 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:4}
@@ -150,8 +151,6 @@ box-shadow:inset 0 -1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.45)}
 .promo.r b{font-size:1.05rem}
 }
 @media(prefers-reduced-motion:reduce){.promo{transition:none}}
-/* Opaque full-width navbar background so scrolling tags never show through beside it */
-.lb-nav{box-shadow:0 0 0 100vmax var(--page);clip-path:inset(0 -100vmax)}
 /* Red accents on the promo tags */
 .promo.l{background:#d93b36}
 .promo.l .tag{color:#d93b36}
@@ -242,25 +241,15 @@ background:linear-gradient(90deg,#e7d4bf 0%,#f5e6d5 35%,#f9ecde 100%)}
 .band .blogo{display:block;flex:none;height:62%;width:auto;max-width:30%;object-fit:contain}
 @media(max-width:720px){.band{padding:0}.band .blogo{display:none}.band .bimg{width:100%;max-width:100%;-webkit-mask-image:none;mask-image:none}}
 
-/* ===== ODOO FIT ===== */
-/* 1. strip Odoo wrapper padding/centering so the site spans the whole block */
-:is(section,div):has(> .shell),section:has(.shell){padding:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important;text-align:left}
-.s_embed_code:has(.shell) :is(.container,.container-fluid,.s_embed_code_embedded){padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
-/* 2. Odoo scrolls #wrapwrap, not window */
-:is(html,#wrapwrap):has(.shell){scroll-padding-top:70px;scroll-behavior:smooth;overflow-x:clip}
-@media(prefers-reduced-motion:reduce){:is(html,#wrapwrap):has(.shell){scroll-behavior:auto}}
-/* hide Odoo header/footer on this page only (delete this line to keep them) */
-#wrapwrap:has(.shell)>header,#wrapwrap:has(.shell)>footer{display:none!important}
+/* ===== BASE ===== */
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* 3. zero-specificity resets vs Odoo/Bootstrap typography */
 :where(.shell){line-height:1.5}
 :where(.shell) :is(p,h1,h2,h3,h4,h5,h6,ul,ol,figure,blockquote){margin:0}
 :where(.shell) :is(h1,h2,h3,h4,h5,h6){color:inherit;font-family:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none}
 :where(.shell) :is(img,svg){vertical-align:baseline}
 :where(.shell) a.pillbtn,:where(.shell) a.pbtn{border:0}
-/* 4. LOAD: hidden until layout is final, then fade in (CSS fallback after 2.5s) */
-.shell{visibility:hidden;opacity:0;animation:lbfail 0s 2.5s forwards}
-html.lb-ready .shell{visibility:visible;opacity:1;transition:opacity .3s;animation:none}
-@keyframes lbfail{to{visibility:visible;opacity:1}}
 /* 5. GREY PAGE: white cards keep dark text */
 .pcard{--ink:#505050;--muted:#505050}
 /* 6. SIZING: no stray body margin (removes 8px sideways scroll); one calmer headline size for every slide */
@@ -299,7 +288,32 @@ html,body{margin:0;overflow-x:clip}
 .gal:not(.collapsed) .pcard.more{animation:lbIn .35s ease both}
 @keyframes lbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.gal .pcard.more{animation:none}.morebtn .chev{transition:none}}
-/* 13. PHONES: nothing may ever push the page sideways. The shell itself clips anything wider than the screen
-   (clip, unlike hidden, keeps the sticky navbar working); older browsers without clip fall back to hidden. */
-.shell{margin-left:0!important;margin-right:0!important;max-width:100%;overflow-x:clip}
+/* 13. RESPONSIVE LAYOUT: everything sizes itself from the space it has.
+   No viewport units for widths, no fixed widths wider than a phone, no negative margins.
+   Grid/flex children may shrink below their content (min-width:0), media never exceeds its box,
+   long words wrap, and spacing scales with the screen (--gut: 14px on phones up to 22px). */
+.shell{width:100%;max-width:100%;overflow-x:clip}
 @supports not (overflow:clip){.shell{overflow-x:hidden}html,body{overflow-x:hidden}}
+.shell img,.shell video,.shell iframe{max-width:100%}
+.shell :is(h1,h2,h3,p,a,span,figcaption,strong,b){overflow-wrap:break-word}
+.tiles>*,.two>*,.pgrid>*,.grid5>*,.promos>*,.lb-nav>*{min-width:0}
+.tiles{padding:20px var(--gut) 30px}
+.lb-nav{gap:clamp(10px,2.5vw,18px)}
+.promos{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px var(--gut) 0}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+@media(max-width:720px){
+.two{grid-template-columns:minmax(0,1fr)}
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.follow{padding:7px clamp(14px,6vw,36px)}
+.slide{padding:clamp(18px,6vw,24px)}
+.hc{max-width:100%}
+.pillbtn.ocre,.pillbtn.outl{max-width:100%;text-align:center}
+}
+@media(max-width:340px){.brand{font-size:1.25rem}.pgrid{gap:8px}.pcard figcaption{padding:10px}}
+/* Hero slider: a sideways swipe changes the slide and never drags the page */
+.slider{touch-action:pan-y pinch-zoom}
+/* Wide screens: the side-tag layer covers the whole width (not the column) so the tags sit in the side margins */
+@media(min-width:1100px){.shell>.promos.promos{max-width:none;width:auto;margin:0}}
+/* Phone menu: each link is a full-width row (bigger tap target, divider lines across the menu) */
+@media(max-width:720px){.lb-nav.open .links{align-items:stretch}}

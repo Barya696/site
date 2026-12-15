@@ -69,18 +69,8 @@ document.addEventListener('visibilitychange',start);
 show(0,1);start();
 })();
 
-/* Scroll helpers + reveal */
-(function(){
-var shell=document.querySelector('.shell');if(!shell)return;
-function W(){return document.getElementById('wrapwrap')||document.documentElement}
-/* The page is standalone now: the shell is always full width, so it is never shifted with margins (that could push the page sideways on phones). */
-function bleed(){shell.style.marginLeft=shell.style.marginRight=''}
-function toTop(smooth){var w=document.getElementById('wrapwrap'),b=smooth?'smooth':'instant';if(w&&w.scrollHeight>w.clientHeight+1)w.scrollTo({top:0,behavior:b});else window.scrollTo({top:0,behavior:b})}
-document.querySelectorAll('.shell a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toTop(true)})});
-var done=0;function go(){if(done)return;done=1;bleed();document.documentElement.classList.add('lb-ready');dispatchEvent(new Event('resize'))}
-bleed();
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,900)}else go();
-})();
+/* Links to "#" scroll back to the top */
+document.querySelectorAll('.shell a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})})});
 
 /* "Voir plus" galleries: unfold the hidden models; while searching, every match shows */
 (function(){
