@@ -40,7 +40,7 @@ background:radial-gradient(circle at 78% 20%,rgba(33,173,132,.55),transparent 38
 .cta p{margin:0 0 20px;opacity:.9;font-size:.9rem}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);padding:18px}
 @media(max-width:720px){.two,.grid5{grid-template-columns:1fr}.links{order:3;flex-basis:100%;margin:0;overflow-x:auto}.search{width:100%;order:4}.lb-nav{gap:12px}}
-.shell{--i-hero:url(../images/tissus-teints-atelier.webp);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/img-04.jpg);--i-cos:url(../images/cosmetique-produits.webp);}
+.shell{--i-hero:url(../images/tissus-teints-atelier.webp);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/atelier-couture.webp);--i-cos:url(../images/cosmetique-produits.webp);}
 .pic{background-size:cover;background-position:center;min-height:330px}
 .tile.hero.ph{background-image:linear-gradient(rgba(80,80,80,.4),rgba(80,80,80,.62)),var(--i-hero);background-size:cover;background-position:center}
 .im-indigo{background-image:var(--i-indigo);min-height:320px}
@@ -321,3 +321,5 @@ html,body{margin:0;overflow-x:clip}
    so a phone can never drag the page to the left or right, whatever the cause. */
 html,body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none;width:100%;max-width:100%}
 .shell{touch-action:pan-y pinch-zoom}
+/* Atelier banner ("Cousu avec soin"): sewing-machine photo, framed on the machine and the hands */
+.im-atelier{background-position:35% 45%}
