@@ -268,3 +268,20 @@ html,body{margin:0;overflow-x:clip}
 .tile.hero.ph.slider .hh{font-size:clamp(1.9rem,4.2vw,3rem);max-width:14ch}
 /* 7. MID-WIDTH DESKTOPS (1100-1299px): side promos stay in the margins, so let the menu tighten to stay on one line */
 @media(min-width:1100px) and (max-width:1299px){.lb-nav{gap:12px;flex-wrap:nowrap}.links a,.links a.on,.links a:hover{padding:9px 10px}.search{width:auto;flex:0 1 210px;min-width:120px}}
+/* 8. PRODUCT BLOCKS (Indigo, Fashion): the card had the same grey as the page, so it vanished.
+   Give it its own surface, group badge + title + text + button in the middle, and give the photo more width */
+.two .prod{background:#404040;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);justify-content:center;align-items:flex-start;padding:44px 40px;min-height:0}
+.two .prod .lb-badge{position:static;margin:0 0 16px}
+.two .prod h3{font-size:1.7rem;line-height:1.2;margin:0 0 12px}
+.two .prod .code{font-size:.68rem;vertical-align:5px}
+.two .prod p{font-size:.95rem;line-height:1.6;max-width:36ch;margin:0 0 24px}
+@media(min-width:721px){#indigo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#fashion{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:720px){.two .prod{padding:32px 24px}.two .prod h3{font-size:1.45rem}}
+/* 9. COSMETIQUE GRID: the two products without a photo showed only an 84px circle, leaving their cards empty.
+   Make them full-width squares like the others (framed crops of the banner photo), and centre the last row */
+.lb-card .thumb{width:100%;height:auto;aspect-ratio:1/1;border-radius:2px;background-size:250% auto;margin-bottom:6px}
+.lb-card .thumb.t1{background-position:12% 26%}
+.lb-card .thumb.t4{background-position:45% 73%}
+.grid5{display:flex;flex-wrap:wrap;justify-content:center}
+.grid5>.lb-card{flex:0 1 calc((100% - 28px)/3);min-width:0}
+@media(max-width:720px){.grid5>.lb-card{flex-basis:100%}}
