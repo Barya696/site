@@ -29,7 +29,7 @@ addEventListener('resize',function(){if(innerWidth>720)set(false)});
 (function(){
 var band=document.querySelector('.band'),nav=document.querySelector('.lb-nav'),box=document.querySelector('.promos');
 if(!band||!nav||!box)return;
-var wide=matchMedia('(min-width:1100px)');
+var wide=matchMedia('(min-width:1300px)');
 function place(){
   if(wide.matches){
     box.style.paddingTop=(band.offsetHeight+nav.offsetHeight+24)+'px';
