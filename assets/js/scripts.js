@@ -69,14 +69,14 @@ document.addEventListener('visibilitychange',start);
 show(0,1);start();
 })();
 
-/* ODOO FIT: full-bleed + scroll helpers + reveal */
+/* Scroll helpers + reveal */
 (function(){
 var shell=document.querySelector('.shell');if(!shell)return;
 function W(){return document.getElementById('wrapwrap')||document.documentElement}
-function bleed(){var vw=W().clientWidth;shell.style.marginLeft=shell.style.marginRight='';var r=shell.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.right-vw)>.5){shell.style.marginLeft=(-r.left)+'px';shell.style.marginRight=(r.right-vw)+'px'}}
+/* The page is standalone now: the shell is always full width, so it is never shifted with margins (that could push the page sideways on phones). */
+function bleed(){shell.style.marginLeft=shell.style.marginRight=''}
 function toTop(smooth){var w=document.getElementById('wrapwrap'),b=smooth?'smooth':'instant';if(w&&w.scrollHeight>w.clientHeight+1)w.scrollTo({top:0,behavior:b});else window.scrollTo({top:0,behavior:b})}
 document.querySelectorAll('.shell a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toTop(true)})});
-addEventListener('resize',bleed);addEventListener('load',bleed);
 var done=0;function go(){if(done)return;done=1;bleed();document.documentElement.classList.add('lb-ready');dispatchEvent(new Event('resize'))}
 bleed();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,900)}else go();

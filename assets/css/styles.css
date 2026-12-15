@@ -299,3 +299,7 @@ html,body{margin:0;overflow-x:clip}
 .gal:not(.collapsed) .pcard.more{animation:lbIn .35s ease both}
 @keyframes lbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.gal .pcard.more{animation:none}.morebtn .chev{transition:none}}
+/* 13. PHONES: nothing may ever push the page sideways. The shell itself clips anything wider than the screen
+   (clip, unlike hidden, keeps the sticky navbar working); older browsers without clip fall back to hidden. */
+.shell{margin-left:0!important;margin-right:0!important;max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){.shell{overflow-x:hidden}html,body{overflow-x:hidden}}
