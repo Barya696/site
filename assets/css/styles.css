@@ -40,11 +40,11 @@ background:radial-gradient(circle at 78% 20%,rgba(33,173,132,.55),transparent 38
 .cta p{margin:0 0 20px;opacity:.9;font-size:.9rem}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);padding:18px}
 @media(max-width:720px){.two,.grid5{grid-template-columns:1fr}.links{order:3;flex-basis:100%;margin:0;overflow-x:auto}.search{width:100%;order:4}.lb-nav{gap:12px}}
-.shell{--i-hero:url(../images/img-01.jpg);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/img-04.jpg);--i-cos:url(../images/cosmetique-produits.webp);}
+.shell{--i-hero:url(../images/tissus-teints-atelier.webp);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/img-04.jpg);--i-cos:url(../images/cosmetique-produits.webp);}
 .pic{background-size:cover;background-position:center;min-height:330px}
 .tile.hero.ph{background-image:linear-gradient(rgba(80,80,80,.4),rgba(80,80,80,.62)),var(--i-hero);background-size:cover;background-position:center}
 .im-indigo{background-image:var(--i-indigo);min-height:320px}
-.im-hero2{background-image:var(--i-hero);background-position:75% 50%}
+.im-hero2{background-image:var(--i-hero);background-position:62% 50%}
 .im-fashion{background-image:var(--i-fashion);background-position:30% 50%}
 .wide{min-height:290px;display:flex;align-items:flex-end;color:#ffffff;padding:26px;background-size:cover;background-position:center}
 .wide h2{font-weight:300;font-size:1.9rem;margin:0 0 4px;letter-spacing:-.02em}
