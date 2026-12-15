@@ -86,22 +86,3 @@ document.querySelectorAll('.gal .morebtn').forEach(function(btn){
 var q=document.getElementById('q');
 if(q)q.addEventListener('input',function(){var on=!!q.value.trim();document.querySelectorAll('.gal').forEach(function(g){g.classList.toggle('searching',on)})});
 })();
-
-/* Diagnostic, only when the address ends with ?debug=1: shows the real widths measured on the visitor's device */
-(function(){
-if(!/[?&]debug(=|&|$)/.test(location.search))return;
-function clipped(e){for(var a=e.parentElement;a&&a!==document.documentElement;a=a.parentElement){var o=getComputedStyle(a).overflowX;if(o!=='visible')return a.tagName.toLowerCase()+'.'+String(a.className).split(' ')[0]+'('+o+')'}return 'NO'}
-function report(){
-  var vv=window.visualViewport||{},vw=document.documentElement.clientWidth,wide=[];
-  document.querySelectorAll('body *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>vw+1)wide.push({n:e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+'.'+String(e.className).split(' ')[0],r:Math.round(r.right),c:clipped(e)})});
-  wide.sort(function(a,b){return b.r-a.r});
-  var out=['innerWidth '+innerWidth,'clientWidth '+vw,'html scrollWidth '+document.documentElement.scrollWidth,'body scrollWidth '+document.body.scrollWidth,'scrollX '+scrollX,'visual width '+Math.round(vv.width)+' left '+Math.round(vv.offsetLeft||0)+' scale '+(vv.scale||1),'dpr '+devicePixelRatio,'shell '+Math.round(document.querySelector('.shell').getBoundingClientRect().width),'--- widest ('+wide.length+')'];
-  wide.slice(0,6).forEach(function(w){out.push(w.n+' right='+w.r+' clippedBy='+w.c)});
-  box.textContent=out.join('\n');
-}
-var box=document.createElement('pre');
-box.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;margin:0;padding:6px 8px;max-width:100%;max-height:45vh;overflow:auto;background:rgba(0,0,0,.88);color:#7CFC9A;font:11px/1.35 monospace;white-space:pre-wrap;word-break:break-all';
-document.body.appendChild(box);
-report();setInterval(report,1500);addEventListener('resize',report);
-if(window.visualViewport)visualViewport.addEventListener('scroll',report);
-})();
