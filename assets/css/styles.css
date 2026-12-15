@@ -40,7 +40,7 @@ background:radial-gradient(circle at 78% 20%,rgba(33,173,132,.55),transparent 38
 .cta p{margin:0 0 20px;opacity:.9;font-size:.9rem}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);padding:18px}
 @media(max-width:720px){.two,.grid5{grid-template-columns:1fr}.links{order:3;flex-basis:100%;margin:0;overflow-x:auto}.search{width:100%;order:4}.lb-nav{gap:12px}}
-.shell{--i-hero:url(../images/img-01.jpg);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/img-04.jpg);--i-cos:url(../images/img-05.jpg);}
+.shell{--i-hero:url(../images/img-01.jpg);--i-indigo:url(../images/img-02.jpg);--i-fashion:url(../images/img-03.jpg);--i-atelier:url(../images/img-04.jpg);--i-cos:url(../images/cosmetique-produits.webp);}
 .pic{background-size:cover;background-position:center;min-height:330px}
 .tile.hero.ph{background-image:linear-gradient(rgba(80,80,80,.4),rgba(80,80,80,.62)),var(--i-hero);background-size:cover;background-position:center}
 .im-indigo{background-image:var(--i-indigo);min-height:320px}
@@ -277,11 +277,14 @@ html,body{margin:0;overflow-x:clip}
 .two .prod p{font-size:.95rem;line-height:1.6;max-width:36ch;margin:0 0 24px}
 @media(min-width:721px){#indigo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#fashion{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 @media(max-width:720px){.two .prod{padding:32px 24px}.two .prod h3{font-size:1.45rem}}
-/* 9. COSMETIQUE GRID: the two products without a photo showed only an 84px circle, leaving their cards empty.
-   Make them full-width squares like the others (framed crops of the banner photo), and centre the last row */
-.lb-card .thumb{width:100%;height:auto;aspect-ratio:1/1;border-radius:2px;background-size:250% auto;margin-bottom:6px}
-.lb-card .thumb.t1{background-position:12% 26%}
-.lb-card .thumb.t4{background-position:45% 73%}
+/* 9. COSMETIQUE GRID: wrapping row, centred so an incomplete last row stays balanced */
 .grid5{display:flex;flex-wrap:wrap;justify-content:center}
 .grid5>.lb-card{flex:0 1 calc((100% - 28px)/3);min-width:0}
 @media(max-width:720px){.grid5>.lb-card{flex-basis:100%}}
+/* 10. COSMETIQUE PHOTO: banner + slider slide use the real product line-up */
+.im-cos{background-position:50% 45%}
+#cosmetique.im-cos{aspect-ratio:16/9;min-height:0;align-items:flex-start;background-image:linear-gradient(rgba(40,40,40,.62),rgba(40,40,40,0) 48%),var(--i-cos);background-position:50% 40%}
+@media(max-width:720px){#cosmetique.im-cos{aspect-ratio:auto;min-height:360px;background-image:linear-gradient(rgba(35,35,35,.82),rgba(35,35,35,.55) 45%,rgba(35,35,35,0) 70%),var(--i-cos);background-position:30% 40%}}
+/* 11. FOUR COSMETIQUE PRODUCTS: one row of 4 on desktop, 2x2 on tablets, 1 per row on phones */
+@media(min-width:721px){.grid5>.lb-card{flex-basis:calc((100% - 14px)/2)}}
+@media(min-width:1024px){.grid5>.lb-card{flex-basis:calc((100% - 42px)/4);padding:16px}.lb-card .off{top:24px;left:24px}}
