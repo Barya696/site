@@ -285,6 +285,5 @@ html,body{margin:0;overflow-x:clip}
 .im-cos{background-position:50% 45%}
 #cosmetique.im-cos{aspect-ratio:16/9;min-height:0;align-items:flex-start;background-image:linear-gradient(rgba(40,40,40,.62),rgba(40,40,40,0) 48%),var(--i-cos);background-position:50% 40%}
 @media(max-width:720px){#cosmetique.im-cos{aspect-ratio:auto;min-height:360px;background-image:linear-gradient(rgba(35,35,35,.82),rgba(35,35,35,.55) 45%,rgba(35,35,35,0) 70%),var(--i-cos);background-position:30% 40%}}
-/* 11. FOUR COSMETIQUE PRODUCTS: one row of 4 on desktop, 2x2 on tablets, 1 per row on phones */
-@media(min-width:721px){.grid5>.lb-card{flex-basis:calc((100% - 14px)/2)}}
-@media(min-width:1024px){.grid5>.lb-card{flex-basis:calc((100% - 42px)/4);padding:16px}.lb-card .off{top:24px;left:24px}}
+/* 11. COSMETIQUE PRODUCTS: 3 per row on desktop, 2 on tablets, 1 on phones; an incomplete last row is centred */
+@media(min-width:721px) and (max-width:1023px){.grid5>.lb-card{flex-basis:calc((100% - 14px)/2)}}
